@@ -1,0 +1,72 @@
+# Vývojářská dokumentace
+
+Přehled pro vývojáře: jak se projekt překládá, jak je rozdělený a jak funguje jeho základ (datové typy, spuštění a hlavní nabídka). Pravidla psaní kódu a formát souboru jsou v [ARCHITEKTURA.md](ARCHITEKTURA.md).
+
+## Překlad
+
+```
+make          # vytvoří program festival
+make clean    # smaže program
+```
+
+Překládá se přes `gcc -std=c99 -Wall -Wextra -Iinclude` všech souborů `src/*.c`. Kód, který vypisuje varování, se nemerguje.
+
+## Struktura projektu
+
+```
+include/   hlavičky: datové typy (festival.h) a rozhraní modulů
+src/       zdrojové soubory modulů
+docs/      ARCHITEKTURA.md, VYVOJARSKA.md
+Makefile
+```
+
+| Modul | Soubory | Úloha |
+|---|---|---|
+| základ | `festival.h`, `festival.c` | datové typy, inicializace, texty chyb |
+| spuštění | `main.c` | načtení dat, zakládání festivalu, uložení při ukončení |
+| hlavní nabídka | `menu.h`, `menu.c` | zakládání festivalu a hlavní menu |
+| ukládání | `storage.h`, `storage.c` | soubor `festival.txt` |
+
+## Datové typy (`festival.h`)
+
+Všechna data programu jsou v jedné struktuře `Festival` a každá funkce, která s nimi pracuje, dostane ukazatel `Festival *f`. Soubor `festival.h` používají všechny moduly, jeho změny proto schvaluje správce architektury.
+
+### Konstanty
+
+| Konstanta | Hodnota | Význam |
+|---|---|---|
+| `MAX_TEXT` | 64 | nejdelší text včetně `'\0'` (název, žánr, země, scéna) |
+| `MAX_SCEN` | 10 | nejvíc scén |
+| `MAX_DNI` | 14 | nejvíc dní festivalu |
+
+### Návratové kódy (`Vysledek`)
+
+Funkce, které mění data, vracejí `Vysledek`. Text chyby pro uživatele vrací `vysledek_text()`.
+
+| Kód | Kdy nastane |
+|---|---|
+| `OK` | v pořádku |
+| `CHYBA_VSTUP` | prázdný text, záporné číslo, hodnota mimo rozsah |
+| `CHYBA_DUPLICITA` | interpret se stejným názvem už existuje |
+| `CHYBA_NENALEZENO` | interpret neexistuje |
+| `CHYBA_CAS` | konec před začátkem, špatný den |
+| `CHYBA_KOLIZE` | scéna je v tu dobu obsazená |
+| `CHYBA_INTERPRET_HRAJE` | interpret v tu dobu už hraje, i na jiné scéně |
+| `CHYBA_KAPACITA` | tolik vstupenek už není k dispozici |
+| `CHYBA_PAMET` | selhal `malloc`/`realloc` |
+| `CHYBA_SOUBOR` | soubor nelze otevřít nebo je poškozený |
+
+### Struktury
+
+- **`Interpret`**: `id` (přiděluje se automaticky od 1), `nazev` (nesmí se opakovat bez ohledu na velikost písmen), `zanr`, `zeme`.
+- **`Vystoupeni`**: `id`, `id_interpreta` (odkaz na `Interpret.id`, ne na index), `den` (1 až `pocet_dni`), `zacatek` a `konec` (minuty od půlnoci, `20:30` = 1230, nejvíc 1440) a `scena` (index do `Festival.sceny`).
+- **`Festival`**: název, počet dní, pole scén, dynamická pole interpretů a vystoupení (každé s počtem, alokovanou kapacitou a dalším `id`), `kapacita` a `prodano` a příznak `zmeneno` (1 = jsou neuložené změny).
+
+### Funkce
+
+| Funkce | Co dělá |
+|---|---|
+| `festival_init(f)` | vše vynuluje, další `id` nastaví na 1 |
+| `festival_uvolni(f)` | uvolní dynamická pole a znovu inicializuje strukturu |
+| `vysledek_text(v)` | vrátí text chyby pro uživatele |
+
