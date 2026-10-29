@@ -27,6 +27,7 @@ Makefile
 | hlavní nabídka | `menu.h`, `menu.c` | zakládání festivalu a hlavní menu |
 | vstup | `input.h`, `input.c` | čtení vstupu od uživatele |
 | interpreti | `interpret.h`, `interpret.c` | správa interpretů |
+| program | `program.h`, `program.c` | scény a vystoupení |
 | ukládání | `storage.h`, `storage.c` | soubor `festival.txt` |
 
 ## Datové typy (`festival.h`)
