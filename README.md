@@ -94,3 +94,10 @@ Jakub Macura
 **1. týden**
 - Navrhl jsem strukturu projektu: datové typy ve `festival.h`, hlavičky všech modulů, kostry zdrojových souborů a `Makefile`.
 - Do `docs/ARCHITEKTURA.md` jsem sepsal pravidla psaní kódu a formát souboru, aby mohl každý pracovat na svém modulu zvlášť.
+
+Filip Dvorský
+
+**2. týden**
+- Napsal jsem čtení vstupu od uživatele (`input.c`): načítání textu, čísel, času a odpovědi ano/ne s kontrolou špatných údajů.
+- Napsal jsem správu interpretů (`interpret.c`) a scén a vystoupení (`program.c`) včetně kontroly kolizí a řazení programu.
+- Napsal jsem práci se vstupenkami (`vstupenky.c`).
