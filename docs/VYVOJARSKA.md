@@ -74,3 +74,8 @@ Funkce, které mění data, vracejí `Vysledek`. Text chyby pro uživatele vrac�
 | `festival_uvolni(f)` | uvolní dynamická pole a znovu inicializuje strukturu |
 | `vysledek_text(v)` | vrátí text chyby pro uživatele |
 
+## Hlavní nabídka (`menu.c`)
+
+- **`menu_zalozeni_festivalu`** se používá při prvním spuštění. Postupně se ptá na název festivalu, počet dní (1 až `MAX_DNI`), počet scén (1 až `MAX_SCEN`) a jejich názvy a na kapacitu. Po dokončení nastaví `zmeneno = 1`.
+- **`menu_hlavni`** nabízí: 1) Interpreti, 2) Program, 3) Vstupenky, 4) Uložit data, 0) Konec. Vstup jde vždy přes `input.h`, na konci vstupu (Ctrl+Z / Ctrl+D) se menu hned ukončí.
+

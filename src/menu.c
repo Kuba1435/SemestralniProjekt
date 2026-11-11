@@ -12,26 +12,61 @@
 
 void menu_zalozeni_festivalu(Festival *f)
 {
-    /* TODO:
-     * 1. nacti_text nazev festivalu -> f->nazev
-     * 2. nacti_cislo pocet dni 1..MAX_DNI -> f->pocet_dni
-     * 3. nacti_cislo pocet scen 1..MAX_SCEN, pak pro kazdou nacti_text
-     *    + scena_pridej (pri CHYBA_DUPLICITA vypsat a zeptat se znovu)
-     * 4. nacti_cislo kapacita -> vstupenky_nastav_kapacitu
-     * 5. f->zmeneno = 1
-     * nacti_* vrati 0 -> return
-     */
+    int pocet_scen, kapacita;
+    char nazev[MAX_TEXT];
+    char vyzva[64];
+    Vysledek v;
+
+    printf("\n--- Zalozeni noveho festivalu ---\n");
+
+    if (!nacti_text("Nazev festivalu: ", f->nazev, MAX_TEXT)) return;
+    if (!nacti_cislo("Pocet dni festivalu: ", 1, MAX_DNI, &f->pocet_dni)) return;
+    if (!nacti_cislo("Pocet scen: ", 1, MAX_SCEN, &pocet_scen)) return;
+
+    for (int i = 0; i < pocet_scen; i++) {
+        sprintf(vyzva, "Nazev %d. sceny: ", i + 1);
+        while (1) {
+            if (!nacti_text(vyzva, nazev, MAX_TEXT)) return;
+            v = scena_pridej(f, nazev);
+            if (v == OK) break;
+            printf("Chyba: %s\n", vysledek_text(v));
+        }
+    }
+
+    if (!nacti_cislo("Kapacita festivalu (pocet vstupenek): ", 0, 1000000, &kapacita)) return;
+    vstupenky_nastav_kapacitu(f, kapacita);
+
+    f->zmeneno = 1;
+    printf("Festival byl zalozen.\n");
 }
 
 void menu_hlavni(Festival *f)
 {
-    /* TODO: smycka:
-     * printf("\n=== %s ===\n", f->nazev);
-     * 1) Interpreti        -> menu_interpreti(f)
-     * 2) Program           -> menu_program(f)
-     * 3) Vstupenky         -> menu_vstupenky(f)
-     * 4) Ulozit data       -> storage_uloz(f, SOUBOR_DATA), vypsat vysledek
-     * 0) Konec             -> return (na ulozeni se zepta main)
-     * nacti_cislo vrati 0 -> return
-     */
+    int volba;
+    Vysledek v;
+
+    while (1) {
+        printf("\n=== %s ===\n", f->nazev);
+        printf("1) Interpreti\n");
+        printf("2) Program\n");
+        printf("3) Vstupenky\n");
+        printf("4) Ulozit data\n");
+        printf("0) Konec\n");
+
+        if (!nacti_cislo("Vyberte akci: ", 0, 4, &volba)) return;
+
+        if (volba == 0) {
+            return;
+        } else if (volba == 1) {
+            menu_interpreti(f);
+        } else if (volba == 2) {
+            menu_program(f);
+        } else if (volba == 3) {
+            menu_vstupenky(f);
+        } else if (volba == 4) {
+            v = storage_uloz(f, SOUBOR_DATA);
+            if (v == OK) printf("Data ulozena.\n");
+            else         printf("Chyba: %s\n", vysledek_text(v));
+        }
+    }
 }

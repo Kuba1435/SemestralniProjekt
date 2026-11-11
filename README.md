@@ -18,7 +18,7 @@ Spuštění: `make` a pak `./festival`
 1. týden: Jakub udělal strukturu projektu, hlavičky a kostry souborů
 2. týden: Filip udělal input.c, interpret.c, program.c a vstupenky.c
 3. týden: Bojdan udělal ukládání a načítání (storage.c)
-4. týden:
+4. týden: Jakub dopsal hlavní menu (menu.c), prošli jsme všech 16 testů ze zadání
 
 ## Vývojový deník
 
