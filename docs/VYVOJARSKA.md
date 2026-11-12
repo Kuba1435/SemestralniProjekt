@@ -16,7 +16,7 @@ Překládá se přes `gcc -std=c99 -Wall -Wextra -Iinclude` všech souborů `src
 ```
 include/   hlavičky: datové typy (festival.h) a rozhraní modulů
 src/       zdrojové soubory modulů
-docs/      ARCHITEKTURA.md, VYVOJARSKA.md
+docs/      ARCHITEKTURA.md, VYVOJARSKA.md, TESTY.md
 Makefile
 ```
 
@@ -79,3 +79,17 @@ Funkce, které mění data, vracejí `Vysledek`. Text chyby pro uživatele vrac�
 - **`menu_zalozeni_festivalu`** se používá při prvním spuštění. Postupně se ptá na název festivalu, počet dní (1 až `MAX_DNI`), počet scén (1 až `MAX_SCEN`) a jejich názvy a na kapacitu. Po dokončení nastaví `zmeneno = 1`.
 - **`menu_hlavni`** nabízí: 1) Interpreti, 2) Program, 3) Vstupenky, 4) Uložit data, 0) Konec. Vstup jde vždy přes `input.h`, na konci vstupu (Ctrl+Z / Ctrl+D) se menu hned ukončí.
 
+## Testování
+
+Program se testuje ručně podle 16 scénářů ze zadání. Každý scénář se spouští na testovacím festivalu (2 dny, scény Hlavni a Mala, kapacita 100) a vstup se zadává přes stdin. Výsledky jsou v [TESTY.md](TESTY.md).
+
+| Oblast | Scénáře | Co se ověřuje |
+|---|---|---|
+| Interpreti | 1–4 | přidání, duplicitní název bez ohledu na velikost písmen, hledání existujícího a neexistujícího |
+| Program | 5–8, 15 | vystoupení, neexistující interpret, kolize scény, konec před začátkem, seřazený výpis |
+| Vstupenky | 9–12 | prodej, přeprodej, záporný počet, text místo čísla |
+| Ukládání a ukončení | 13, 14, 16 | uložení, načtení po novém spuštění, dotaz na uložení při ukončení |
+
+Kromě scénářů se ověřují i okrajové případy: název s `;` nebo prázdný, den mimo rozsah, neplatný čas (`25:00`, `12:60`), stejný interpret na dvou scénách ve stejný čas, kapacita nižší než prodáno, chybějící nebo poškozený `festival.txt` a vadné řádky v souboru.
+
+Při změně kódu se testy znovu procházejí ručně a výsledky se zapisují do `TESTY.md`.

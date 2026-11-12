@@ -28,6 +28,9 @@ Jakub Macura
 - Navrhl jsem strukturu projektu: datové typy ve `festival.h`, hlavičky všech modulů, kostry zdrojových souborů a `Makefile`.
 - Do `docs/ARCHITEKTURA.md` jsem sepsal pravidla psaní kódu a formát souboru, aby mohl každý pracovat na svém modulu zvlášť.
 
+**4. týden**
+- Dopsal jsem hlavní menu v `menu.c` a prošli jsme testy ze zadání.
+
 Filip Dvorský
 
 **2. týden**
