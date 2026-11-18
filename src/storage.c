@@ -61,62 +61,75 @@ static int parsuj_int(const char *str, int *vysledek)
     return 1;
 }
 
+/* Zapise vsechna data do otevreneho souboru (poradi viz ARCHITEKTURA.md, kap. 5). */
+static Vysledek zapis_data(Festival *f, FILE *fp)
+{
+    if (fprintf(fp, "FESTIVAL;%s;%d\n", f->nazev, f->pocet_dni) < 0) return CHYBA_SOUBOR;
+    if (fprintf(fp, "VSTUPENKY;%d;%d\n", f->kapacita, f->prodano) < 0) return CHYBA_SOUBOR;
+
+    for (int i = 0; i < f->pocet_scen; i++) {
+        if (fprintf(fp, "SCENA;%s\n", f->sceny[i]) < 0) return CHYBA_SOUBOR;
+    }
+    for (int i = 0; i < f->pocet_interpretu; i++) {
+        Interpret *it = &f->interpreti[i];
+        if (fprintf(fp, "INTERPRET;%d;%s;%s;%s\n", it->id, it->nazev, it->zanr, it->zeme) < 0)
+            return CHYBA_SOUBOR;
+    }
+    for (int i = 0; i < f->pocet_vystoupeni; i++) {
+        Vystoupeni *v = &f->vystoupeni[i];
+        if (fprintf(fp, "VYSTOUPENI;%d;%d;%d;%d;%d;%d\n",
+                    v->id, v->id_interpreta, v->den, v->zacatek, v->konec, v->scena) < 0)
+            return CHYBA_SOUBOR;
+    }
+    return OK;
+}
+
+/* Zapisuje se do "<soubor>.tmp" a az hotovy soubor nahradi ten puvodni,
+ * takze pad nebo plny disk uprostred ukladani puvodni data neznici. */
 Vysledek storage_uloz(Festival *f, const char *soubor)
 {
-    if (f == NULL || soubor == NULL) {
+    char tmp[256];
+
+    if (f == NULL || soubor == NULL ||
+        snprintf(tmp, sizeof(tmp), "%s.tmp", soubor) >= (int)sizeof(tmp)) {
         return CHYBA_SOUBOR;
     }
 
-    FILE *fp = fopen(soubor, "w");
+    FILE *fp = fopen(tmp, "w");
     if (fp == NULL) {
         return CHYBA_SOUBOR;
     }
 
-    /* 1. Zakladni informace o festivalu */
-    if (fprintf(fp, "FESTIVAL;%s;%d\n", f->nazev, f->pocet_dni) < 0) {
-        fclose(fp);
-        return CHYBA_SOUBOR;
-    }
-
-    /* 2. Vstupenky */
-    if (fprintf(fp, "VSTUPENKY;%d;%d\n", f->kapacita, f->prodano) < 0) {
-        fclose(fp);
-        return CHYBA_SOUBOR;
-    }
-
-    /* 3. Sceny */
-    for (int i = 0; i < f->pocet_scen; i++) {
-        if (fprintf(fp, "SCENA;%s\n", f->sceny[i]) < 0) {
-            fclose(fp);
-            return CHYBA_SOUBOR;
-        }
-    }
-
-    /* 4. Interpreti */
-    for (int i = 0; i < f->pocet_interpretu; i++) {
-        Interpret *it = &f->interpreti[i];
-        if (fprintf(fp, "INTERPRET;%d;%s;%s;%s\n", it->id, it->nazev, it->zanr, it->zeme) < 0) {
-            fclose(fp);
-            return CHYBA_SOUBOR;
-        }
-    }
-
-    /* 5. Vystoupeni */
-    for (int i = 0; i < f->pocet_vystoupeni; i++) {
-        Vystoupeni *v = &f->vystoupeni[i];
-        if (fprintf(fp, "VYSTOUPENI;%d;%d;%d;%d;%d;%d\n",
-                    v->id, v->id_interpreta, v->den, v->zacatek, v->konec, v->scena) < 0) {
-            fclose(fp);
-            return CHYBA_SOUBOR;
-        }
-    }
-
+    Vysledek v = zapis_data(f, fp);
     if (fclose(fp) != 0) {
-        return CHYBA_SOUBOR;
+        v = CHYBA_SOUBOR;
+    }
+    if (v != OK) {
+        remove(tmp);
+        return v;
+    }
+
+    /* rename na existujici soubor na Windows selze, proto druhy pokus po remove */
+    if (rename(tmp, soubor) != 0) {
+        remove(soubor);
+        if (rename(tmp, soubor) != 0) {
+            return CHYBA_SOUBOR;    /* hotova data zustala v .tmp */
+        }
     }
 
     f->zmeneno = 0;
     return OK;
+}
+
+Vysledek storage_zalohuj(const char *soubor)
+{
+    char bak[256];
+
+    if (soubor == NULL || snprintf(bak, sizeof(bak), "%s.bak", soubor) >= (int)sizeof(bak)) {
+        return CHYBA_SOUBOR;
+    }
+    remove(bak);
+    return (rename(soubor, bak) == 0) ? OK : CHYBA_SOUBOR;
 }
 
 Vysledek storage_nacti(Festival *f, const char *soubor)
@@ -226,7 +239,7 @@ Vysledek storage_nacti(Festival *f, const char *soubor)
 
     if (!festival_nacten) {
         festival_uvolni(f);
-        return CHYBA_SOUBOR;
+        return CHYBA_FORMAT;
     }
 
     f->zmeneno = 0;

@@ -22,7 +22,8 @@ typedef enum {
     CHYBA_INTERPRET_HRAJE, /* interpret v tu dobu uz hraje (i na jine scene) */
     CHYBA_KAPACITA,     /* tolik vstupenek uz neni k dispozici */
     CHYBA_PAMET,        /* malloc/realloc selhal */
-    CHYBA_SOUBOR        /* soubor nelze otevrit nebo je poskozeny */
+    CHYBA_SOUBOR,       /* soubor nelze otevrit nebo zapsat */
+    CHYBA_FORMAT        /* soubor existuje, ale je poskozeny (chybi radek FESTIVAL) */
 } Vysledek;
 
 typedef struct {

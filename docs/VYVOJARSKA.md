@@ -58,7 +58,8 @@ Funkce, které mění data, vracejí `Vysledek`. Text chyby pro uživatele vrac�
 | `CHYBA_INTERPRET_HRAJE` | interpret v tu dobu už hraje, i na jiné scéně |
 | `CHYBA_KAPACITA` | tolik vstupenek už není k dispozici |
 | `CHYBA_PAMET` | selhal `malloc`/`realloc` |
-| `CHYBA_SOUBOR` | soubor nelze otevřít nebo je poškozený |
+| `CHYBA_SOUBOR` | soubor nelze otevřít nebo zapsat |
+| `CHYBA_FORMAT` | soubor existuje, ale je poškozený (chybí řádek `FESTIVAL`) |
 
 ### Struktury
 
@@ -73,6 +74,18 @@ Funkce, které mění data, vracejí `Vysledek`. Text chyby pro uživatele vrac�
 | `festival_init(f)` | vše vynuluje, další `id` nastaví na 1 |
 | `festival_uvolni(f)` | uvolní dynamická pole a znovu inicializuje strukturu |
 | `vysledek_text(v)` | vrátí text chyby pro uživatele |
+
+## Spuštění programu (`main.c`)
+
+1. `festival_init` připraví prázdný festival.
+2. `storage_nacti` zkusí načíst `festival.txt`. Pokud se to nepodaří, zahodí se napůl načtená data.
+3. Poškozený soubor (`CHYBA_FORMAT`) se přesune do `festival.txt.bak` a program ohlásí, že zakládá nový festival. Pokud zálohu nejde vytvořit, ohlásí to také. Chybějící soubor jen vede k založení nového festivalu.
+4. `menu_zalozeni_festivalu` se zeptá na údaje nového festivalu.
+5. `menu_hlavni` běží, dokud uživatel nezvolí Konec.
+6. Při neuložených změnách (`f.zmeneno`) se program zeptá, jestli je uložit.
+7. `festival_uvolni` uvolní paměť.
+
+Ukládání probíhá přes dočasný soubor `festival.txt.tmp`, který po dokončení nahradí původní. Přerušené ukládání tak původní data nezničí.
 
 ## Hlavní nabídka (`menu.c`)
 

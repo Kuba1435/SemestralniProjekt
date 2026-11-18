@@ -16,9 +16,18 @@ int main(void)
 
     festival_init(&f);
 
-    if (storage_nacti(&f, SOUBOR_DATA) != OK) {
-        printf("Ulozena data nenalezena. Zakladame novy festival.\n");
+    v = storage_nacti(&f, SOUBOR_DATA);
+    if (v != OK) {
         festival_uvolni(&f);            /* zahodit pripadna napul nactena data */
+        if (v == CHYBA_FORMAT && storage_zalohuj(SOUBOR_DATA) == OK) {
+            printf("Soubor %s je poskozeny, puvodni jsem ulozil jako %s.bak. "
+                   "Zakladame novy festival.\n", SOUBOR_DATA, SOUBOR_DATA);
+        } else if (v == CHYBA_FORMAT) {
+            printf("Soubor %s je poskozeny a nepodarilo se ho zazalohovat. "
+                   "Zakladame novy festival.\n", SOUBOR_DATA);
+        } else {
+            printf("Ulozena data nenalezena. Zakladame novy festival.\n");
+        }
         menu_zalozeni_festivalu(&f);
     }
 
@@ -36,54 +45,3 @@ int main(void)
     printf("Konec programu.\n");
     return 0;
 }
-
-
-//docasnej testovaci program pro vse co udelal sikovnej filipek (input.c, interpreter,vstupenky)
-//spusteni ve stylu:  gcc -Wall -Wextra -I include src/main.c src/festival.c src/input.c src/interpret.c src/vstupenky.c src/program.c -o festival_test
-//.\festival_test.exe
-
-/*
-#include <stdio.h>
-#include "festival.h"
-#include "interpret.h"
-#include "vstupenky.h"
-#include "program.h"
-#include "input.h"
-
-int main(void)
-{
-    Festival f;
-    int volba;
-    
-    festival_init(&f);
-    
-    printf("--- TESTOVACI SPUSTENI: KOMPLETNI MODULY ---\n");
-    
-    while (1) {
-        printf("\n=== HLAVNI TESTOVACI MENU ===\n");
-        printf("1) Sprava interpretu\n");
-        printf("2) Sprava programu (sceny a vystoupeni)\n");
-        printf("3) Sprava vstupenek\n");
-        printf("0) Ukoncit testovani\n");
-        
-        if (!nacti_cislo("Vyberte modul pro testovani: ", 0, 3, &volba)) {
-            break; 
-        }
-        
-        if (volba == 0) {
-            break;
-        } else if (volba == 1) {
-            menu_interpreti(&f);
-        } else if (volba == 2) {
-            menu_program(&f);
-        } else if (volba == 3) {
-            menu_vstupenky(&f);
-        }
-    }
-    
-    festival_uvolni(&f);
-    
-    printf("Testovaci program uspesne skoncil.\n");
-    return 0;
-}
-*/

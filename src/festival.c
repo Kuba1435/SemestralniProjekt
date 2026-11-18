@@ -33,6 +33,7 @@ const char *vysledek_text(Vysledek v)
         case CHYBA_KAPACITA:        return "Prekrocena kapacita festivalu.";
         case CHYBA_PAMET:           return "Nedostatek pameti.";
         case CHYBA_SOUBOR:          return "Chyba pri praci se souborem.";
+        case CHYBA_FORMAT:          return "Soubor je poskozeny.";
     }
     return "Neznama chyba.";
 }
