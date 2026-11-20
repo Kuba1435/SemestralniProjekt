@@ -2,23 +2,42 @@
 
 Semestrálka v C, konzolový program na správu festivalu (interpreti, program, vstupenky). Data se ukládají do festival.txt.
 
-Spuštění: `make` a pak `./festival`
+## Překlad a spuštění
+
+V adresáři projektu spusťte:
+
+```
+make
+./festival
+```
+
+Bez `make`:
+
+```
+gcc -std=c99 -Wall -Wextra -Iinclude -o festival src/*.c
+```
+
+## Jak program používat
+
+- Při prvním spuštění se program zeptá na název festivalu, počet dní, scény a kapacitu.
+- V hlavní nabídce i v podnabídkách se vybírá zadáním čísla a Enterem.
+- **Interpreti:** přidat interpreta (název, žánr, země), vypsat všechny, hledat podle názvu nebo žánru.
+- **Program:** přidat scénu, přidat vystoupení (interpret, den, začátek a konec ve tvaru `HH:MM`, scéna), vypsat program seřazený podle dne a času, vypsat vystoupení jednoho interpreta.
+- **Vstupenky:** nastavit kapacitu, prodat vstupenky, zobrazit prodané a zbývající.
+- **Ulozit data:** uloží vše do `festival.txt`, při dalším spuštění se data načtou.
+- **Konec:** při neuložených změnách se program zeptá, jestli je uložit.
+- Při špatném údaji (text místo čísla, záporné číslo, duplicitní interpret, kolize vystoupení, přeprodej) program vypíše, co je špatně, a nechá údaj zadat znovu.
+- Poškozený `festival.txt` se přesune do `festival.txt.bak` a založí se nový festival.
+
+Architektura a formát souboru: [docs/ARCHITEKTURA.md](docs/ARCHITEKTURA.md), záznam testů 1–16: [docs/TESTY.md](docs/TESTY.md).
 
 ## Tým a role
 
-| Člen | Role | Zodpovídá za |
-|---|---|---|
-| **Jakub Macura** | vedoucí týmu, správce architektury | návrh architektury a datových typů, rozdělení úkolů, koordinace, slučování pull requestů do `main`, sjednocení záznamu testů, kontrola dokumentace a prezentace |
-| **Filip Dvorský** | hlavní vývojář | implementace jádra programu, technické detaily kódu, code review |
-| **Bojdan Bogdan** | hlavní vývojář | vstupenky a práce se soubory |
-| **Saša Borunský** | vývojář, dokumentace | rozšíření programu, uživatelská a vývojářská dokumentace, prezentace |
-
-## Co se dělalo
-
-1. týden: Jakub udělal strukturu projektu, hlavičky a kostry souborů
-2. týden: Filip udělal input.c, interpret.c, program.c a vstupenky.c
-3. týden: Bojdan udělal ukládání a načítání (storage.c)
-4. týden: Jakub dopsal hlavní menu (menu.c), prošli jsme všech 16 testů ze zadání
+| Člen | Role v týmu |
+|---|---|
+| Jakub Macura | A – Datové struktury, D – Testování |
+| Filip Dvorský | B – Uživatelské rozhraní, D – Dokumentace |
+| Bojdan Bogdan | C – Ukládání dat |
 
 ## Vývojový deník
 
@@ -30,6 +49,11 @@ Jakub Macura
 
 **4. týden**
 - Dopsal jsem hlavní menu v `menu.c` a prošli jsme testy ze zadání.
+
+**Další úpravy**
+- Při kontrole programu proti zadání jsem zjistil, že poškozený `festival.txt` program přepíše bez varování a že přerušené ukládání může zničit data. Opravil jsem to: poškozený soubor se teď přesune do `.bak` a ukládá se přes `.tmp`.
+- Smazal jsem z `main.c` starý zakomentovaný testovací program.
+- Sepsal jsem záznam testů do `docs/TESTY.md` a doplnil návod k používání do README.
 
 Filip Dvorský
 
