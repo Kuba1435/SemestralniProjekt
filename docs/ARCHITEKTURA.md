@@ -121,7 +121,7 @@ VYSTOUPENI;2;2;1;1080;1140;1
 
 ## 6. Rozdělení práce
 
-Rozdělení práce, fáze a role jsou v [README.md](../README.md#rozdělení-práce).
+Role a vývojový deník jsou v [README.md](../README.md#tým-a-role).
 
 **Na čem závisí pořadí:**
 1. `input.c` a `interpret_najdi_id` musí být hotové jako první, používají je ostatní moduly.
@@ -132,3 +132,5 @@ Rozdělení práce, fáze a role jsou v [README.md](../README.md#rozdělení-pr�
 
 Plánovaná rozšíření: filtrování programu podle dne a podle scény, vyhledání interpreta podle země, export programu do `.txt`.
 Rozšíření nesmí měnit `festival.h` ani formát souboru bez domluvy týmu.
+
+Stav: rozšíření se nerealizovala, program obsahuje jen povinné funkce.

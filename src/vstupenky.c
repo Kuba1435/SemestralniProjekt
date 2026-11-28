@@ -1,14 +1,15 @@
 /*
  * vstupenky.c - kapacita a prodej vstupenek
- * Vlastnik: Bojdan
+ * Vlastnik: Filip, upravy Bojdan
  */
 #include <stdio.h>
 #include "vstupenky.h"
 #include "input.h"
 
+/* Nastavi kapacitu, nesmi byt mensi nez uz prodane vstupenky. */
 Vysledek vstupenky_nastav_kapacitu(Festival *f, int kapacita)
 {
-    if (f == NULL || kapacita < 0) {
+    if (kapacita < 0) {
         return CHYBA_VSTUP;
     }
     if (kapacita < f->prodano) {
@@ -19,9 +20,10 @@ Vysledek vstupenky_nastav_kapacitu(Festival *f, int kapacita)
     return OK;
 }
 
+/* Proda vstupenky, pokud je dost volnych mist. */
 Vysledek vstupenky_prodej(Festival *f, int pocet)
 {
-    if (f == NULL || pocet <= 0) {
+    if (pocet <= 0) {
         return CHYBA_VSTUP;
     }
     if (pocet > vstupenky_zbyva(f)) {
@@ -32,19 +34,15 @@ Vysledek vstupenky_prodej(Festival *f, int pocet)
     return OK;
 }
 
+/* Kolik vstupenek jeste zbyva. */
 int vstupenky_zbyva(Festival *f)
 {
-    if (f == NULL) {
-        return 0;
-    }
     return f->kapacita - f->prodano;
 }
 
+/* Vypise kapacitu, prodane a zbyvajici vstupenky. */
 void vstupenky_vypis_stav(Festival *f)
 {
-    if (f == NULL) {
-        return;
-    }
     printf("\n--- Stav obsazenosti ---\n");
     printf("Kapacita festivalu: %d\n", f->kapacita);
     printf("Prodano vstupenek:  %d\n", f->prodano);
@@ -52,6 +50,7 @@ void vstupenky_vypis_stav(Festival *f)
     printf("------------------------\n");
 }
 
+/* Podmenu Vstupenky. */
 void menu_vstupenky(Festival *f)
 {
     int volba;
@@ -79,7 +78,7 @@ void menu_vstupenky(Festival *f)
                 printf("Chyba: %s\n", vysledek_text(v));
             }
         } else if (volba == 2) {
-            /* Pustime i zaporne cislo, aby se otestovala vnitrni kontrola ve vstupenky_prodej */
+            /* zaporne cislo odmitne vstupenky_prodej */
             if (!nacti_cislo("Zadejte pocet prodanych vstupenek: ", -1000000, 1000000, &hodnota)) return;
             v = vstupenky_prodej(f, hodnota);
             if (v == OK) {

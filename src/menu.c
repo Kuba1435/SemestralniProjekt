@@ -1,6 +1,6 @@
 /*
  * menu.c - hlavni nabidka a zalozeni festivalu
- * Vlastnik: Filip
+ * Vlastnik: Jakub
  */
 #include <stdio.h>
 #include "menu.h"
@@ -10,6 +10,7 @@
 #include "vstupenky.h"
 #include "storage.h"
 
+/* Pri prvnim spusteni se zepta na nazev, dny, sceny a kapacitu. */
 void menu_zalozeni_festivalu(Festival *f)
 {
     int pocet_scen, kapacita;
@@ -40,6 +41,7 @@ void menu_zalozeni_festivalu(Festival *f)
     printf("Festival byl zalozen.\n");
 }
 
+/* Hlavni nabidka, bezi dokud uzivatel nezvoli Konec. */
 void menu_hlavni(Festival *f)
 {
     int volba;

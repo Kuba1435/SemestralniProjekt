@@ -1,6 +1,6 @@
 /*
  * program.c - sceny a vystoupeni
- * Vlastnik: Filip (HOTOVO)
+ * Vlastnik: Filip
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,6 +9,7 @@
 #include "interpret.h"
 #include "input.h"
 
+/* Prida scenu, nazev se nesmi opakovat. */
 Vysledek scena_pridej(Festival *f, const char *nazev)
 {
     if (!text_je_platny(nazev) || strlen(nazev) >= MAX_TEXT) {
@@ -22,26 +23,26 @@ Vysledek scena_pridej(Festival *f, const char *nazev)
             return CHYBA_DUPLICITA;
         }
     }
-    
+
     strcpy(f->sceny[f->pocet_scen], nazev);
     f->pocet_scen++;
     return OK;
 }
 
-/* Pomocna: prekryvaji se dva casove useky? (navazujici = neprekryvaji) */
+/* Prekryvaji se dva casove useky? Navazujici se neprekryvaji. */
 static int prekryv(int zac1, int kon1, int zac2, int kon2)
 {
     return zac1 < kon2 && zac2 < kon1;
 }
 
+/* Prida vystoupeni po kontrole interpreta, dne, casu a kolizi. */
 Vysledek vystoupeni_pridej(Festival *f, int id, int id_interpreta, int den,
                            int zacatek, int konec, int scena)
 {
     if (interpret_najdi_id(f, id_interpreta) == -1) return CHYBA_NENALEZENO;
     if (scena < 0 || scena >= f->pocet_scen) return CHYBA_VSTUP;
-    
-    /* Pokud mate ve strukture pocet_dni, overi se, jinak hlida aspon kladny den */
-    if (den < 1 || (f->pocet_dni > 0 && den > f->pocet_dni)) return CHYBA_CAS;
+
+    if (den < 1 || den > f->pocet_dni) return CHYBA_CAS;
     if (zacatek < 0 || konec > 1440 || zacatek >= konec) return CHYBA_CAS;
 
     for (int i = 0; i < f->pocet_vystoupeni; i++) {
@@ -62,7 +63,7 @@ Vysledek vystoupeni_pridej(Festival *f, int id, int id_interpreta, int den,
         int nova_kapacita = (f->alokovano_vystoupeni == 0) ? 10 : f->alokovano_vystoupeni * 2;
         Vystoupeni *nove_pole = (Vystoupeni *)realloc(f->vystoupeni, nova_kapacita * sizeof(Vystoupeni));
         if (nove_pole == NULL) return CHYBA_PAMET;
-        
+
         f->vystoupeni = nove_pole;
         f->alokovano_vystoupeni = nova_kapacita;
     }
@@ -86,7 +87,7 @@ Vysledek vystoupeni_pridej(Festival *f, int id, int id_interpreta, int den,
     return OK;
 }
 
-/* Pomocna pro qsort: nejdriv den, pak zacatek */
+/* Porovnani pro qsort: nejdriv den, pak zacatek. */
 static int porovnej_vystoupeni(const void *a, const void *b)
 {
     const Vystoupeni *x = (const Vystoupeni *)a;
@@ -95,17 +96,18 @@ static int porovnej_vystoupeni(const void *a, const void *b)
     return x->zacatek - y->zacatek;
 }
 
+/* Seradi vystoupeni podle dne a zacatku. */
 void program_serad(Festival *f)
 {
     qsort(f->vystoupeni, f->pocet_vystoupeni, sizeof(Vystoupeni), porovnej_vystoupeni);
 }
 
-/* Pomocna: vypise jeden radek "Den 1  20:00-21:30  Hlavni   Kabat" */
+/* Jeden radek programu, napr. "Den 1  20:00-21:30  Hlavni  Kabat". */
 static void vypis_vystoupeni(Festival *f, Vystoupeni *v)
 {
     int idx_int = interpret_najdi_id(f, v->id_interpreta);
     const char *nazev_interpreta = (idx_int != -1) ? f->interpreti[idx_int].nazev : "Neznamy";
-    
+
     printf("Den %d  ", v->den);
     vypis_cas(v->zacatek);
     printf("-");
@@ -113,12 +115,13 @@ static void vypis_vystoupeni(Festival *f, Vystoupeni *v)
     printf("  %-15s %s\n", f->sceny[v->scena], nazev_interpreta);
 }
 
+/* Vypise cely program serazeny podle casu. */
 int program_vypis(Festival *f)
 {
     if (f->pocet_vystoupeni == 0) return 0;
-    
+
     program_serad(f);
-    
+
     printf("\n%5s  %11s  %-15s %s\n", "Den", "Cas", "Scena", "Interpret");
     printf("----------------------------------------------------------\n");
     for (int i = 0; i < f->pocet_vystoupeni; i++) {
@@ -127,11 +130,12 @@ int program_vypis(Festival *f)
     return f->pocet_vystoupeni;
 }
 
+/* Vypise vystoupeni jednoho interpreta. */
 int program_vypis_interpreta(Festival *f, int id_interpreta)
 {
     int pocet = 0;
     program_serad(f);
-    
+
     for (int i = 0; i < f->pocet_vystoupeni; i++) {
         if (f->vystoupeni[i].id_interpreta == id_interpreta) {
             if (pocet == 0) {
@@ -145,6 +149,7 @@ int program_vypis_interpreta(Festival *f, int id_interpreta)
     return pocet;
 }
 
+/* Podmenu Sprava programu. */
 void menu_program(Festival *f)
 {
     int volba, den, zacatek, konec, volba_sceny;
@@ -190,8 +195,7 @@ void menu_program(Festival *f)
             }
             int id_interpreta = f->interpreti[idx_int].id;
 
-            int max_den = (f->pocet_dni > 0) ? f->pocet_dni : 365;
-            if (!nacti_cislo("Zadejte den vystoupeni: ", 1, max_den, &den)) return;
+            if (!nacti_cislo("Zadejte den vystoupeni: ", 1, f->pocet_dni, &den)) return;
             if (!nacti_cas("Zadejte cas zacatku (HH:MM): ", &zacatek)) return;
             if (!nacti_cas("Zadejte cas konce (HH:MM): ", &konec)) return;
 
