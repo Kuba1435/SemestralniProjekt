@@ -1,7 +1,7 @@
 /*
  * storage.c - ukladani a nacitani dat
  * Vlastnik: Bojdan
- * Format souboru viz docs/ARCHITEKTURA.md, kapitola 5.
+ * Format souboru viz docs/ARCHITEKTURA.md.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -46,7 +46,7 @@ static int parsuj_int(const char *str, int *vysledek)
     return 1;
 }
 
-/* Zapise vsechna data do otevreneho souboru (poradi viz ARCHITEKTURA.md, kap. 5). */
+/* Zapise vsechna data do otevreneho souboru (poradi viz docs/ARCHITEKTURA.md). */
 static Vysledek zapis_data(Festival *f, FILE *fp)
 {
     if (fprintf(fp, "FESTIVAL;%s;%d\n", f->nazev, f->pocet_dni) < 0) return CHYBA_SOUBOR;
