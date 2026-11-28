@@ -19,19 +19,17 @@ gcc -std=c99 -Wall -Wextra -Iinclude -o festival src/*.c
 
 ## Testy
 
-Automatické testy scénářů 1–16 ze zadání a dalších chybových případů:
+Automatické testy scénářů 1–16 ze zadání a dalších chybových případů.
+
+**Windows:** dvojklik na `test.bat`, nebo v terminálu `test.bat` (v PowerShellu `.\test.bat`). Program se sám přeloží (přes gcc, nebo překladač z Visual Studia) a testy se spustí. Je potřeba mít nainstalovaný Git for Windows.
+
+**Linux / macOS:**
 
 ```
 make test
 ```
 
-Bez `make` (program musí být přeložený):
-
-```
-sh tests/run.sh ./festival
-```
-
-U každého testu se vypíše, co testuje a co se zadává, a jestli prošel (✓) nebo ne (✗). Na konci je součet. Na Windows se testy spouští v Git Bash.
+U každého testu se vypíše, co testuje a co se zadává, a jestli prošel (✓) nebo ne (✗). Na konci je součet.
 
 ## Jak program používat
 
