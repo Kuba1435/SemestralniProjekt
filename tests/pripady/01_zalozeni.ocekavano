@@ -1,0 +1,18 @@
+Ulozena data nenalezena. Zakladame novy festival.
+
+--- Zalozeni noveho festivalu ---
+Nazev festivalu: Chyba: Text nesmi byt prazdny a nesmi obsahovat znak ';'.
+Nazev festivalu: Chyba: Text nesmi byt prazdny a nesmi obsahovat znak ';'.
+Nazev festivalu: Pocet dni festivalu: Chyba: Neplatny ciselny udaj.
+Pocet dni festivalu: Chyba: Zadejte cislo v rozsahu 1 az 14.
+Pocet dni festivalu: Pocet scen: Nazev 1. sceny: Nazev 2. sceny: Chyba: Zaznam se stejnym nazvem uz existuje.
+Nazev 2. sceny: Kapacita festivalu (pocet vstupenek): Chyba: Zadejte cislo v rozsahu 0 az 1000000.
+Kapacita festivalu (pocet vstupenek): Festival byl zalozen.
+
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: Mate neulozene zmeny. Ulozit? (a/n): Konec programu.

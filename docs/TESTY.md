@@ -1,6 +1,7 @@
 # Testy
 
 Scénáře 1–16 ze zadání. Testovací festival: 2 dny, scény Hlavni a Mala, kapacita 100. Vstup se zadával přes stdin.
+Automaticky se dají spustit přes `make test` (viz `tests/`).
 
 ## Interpreti (1–4)
 

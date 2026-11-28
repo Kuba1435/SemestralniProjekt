@@ -1,0 +1,88 @@
+
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: 
+--- Sprava vstupenek ---
+1) Nastavit kapacitu
+2) Prodat vstupenky
+3) Stav obsazenosti
+0) Zpet
+Vyberte akci: Zadejte pocet prodanych vstupenek: Vstupenky byly uspesne prodany.
+
+--- Sprava vstupenek ---
+1) Nastavit kapacitu
+2) Prodat vstupenky
+3) Stav obsazenosti
+0) Zpet
+Vyberte akci: Zadejte pocet prodanych vstupenek: Chyba: Prekrocena kapacita festivalu.
+
+--- Sprava vstupenek ---
+1) Nastavit kapacitu
+2) Prodat vstupenky
+3) Stav obsazenosti
+0) Zpet
+Vyberte akci: Zadejte pocet prodanych vstupenek: Chyba: Neplatny udaj.
+
+--- Sprava vstupenek ---
+1) Nastavit kapacitu
+2) Prodat vstupenky
+3) Stav obsazenosti
+0) Zpet
+Vyberte akci: Zadejte pocet prodanych vstupenek: Chyba: Neplatny ciselny udaj.
+Zadejte pocet prodanych vstupenek: Vstupenky byly uspesne prodany.
+
+--- Sprava vstupenek ---
+1) Nastavit kapacitu
+2) Prodat vstupenky
+3) Stav obsazenosti
+0) Zpet
+Vyberte akci: 
+--- Stav obsazenosti ---
+Kapacita festivalu: 100
+Prodano vstupenek:  53
+Zbyva mist:         47
+------------------------
+
+--- Sprava vstupenek ---
+1) Nastavit kapacitu
+2) Prodat vstupenky
+3) Stav obsazenosti
+0) Zpet
+Vyberte akci: Zadejte novou kapacitu: Chyba: Prekrocena kapacita festivalu.
+
+--- Sprava vstupenek ---
+1) Nastavit kapacitu
+2) Prodat vstupenky
+3) Stav obsazenosti
+0) Zpet
+Vyberte akci: Zadejte novou kapacitu: Kapacita byla uspesne nastavena.
+
+--- Sprava vstupenek ---
+1) Nastavit kapacitu
+2) Prodat vstupenky
+3) Stav obsazenosti
+0) Zpet
+Vyberte akci: 
+--- Stav obsazenosti ---
+Kapacita festivalu: 200
+Prodano vstupenek:  53
+Zbyva mist:         147
+------------------------
+
+--- Sprava vstupenek ---
+1) Nastavit kapacitu
+2) Prodat vstupenky
+3) Stav obsazenosti
+0) Zpet
+Vyberte akci: 
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: Mate neulozene zmeny. Ulozit? (a/n): Konec programu.

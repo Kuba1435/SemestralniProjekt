@@ -1,0 +1,22 @@
+
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: 
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+0) Zpet
+Vyberte akci: Zadejte nazev: Zadejte zanr: 
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: Konec programu.

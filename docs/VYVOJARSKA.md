@@ -35,4 +35,6 @@ Ukládá se do `festival.txt.tmp` a ten pak nahradí původní soubor, takže p�
 
 ## Testování
 
-Testuje se ručně podle 16 scénářů ze zadání a několika okrajových případů (neplatný čas, poškozený soubor, kapacita nižší než prodané vstupenky). Výsledky jsou v [TESTY.md](TESTY.md). Po změně kódu se testy projdou znovu.
+Testuje se podle 16 scénářů ze zadání a několika okrajových případů (neplatný čas, poškozený soubor, kapacita nižší než prodané vstupenky). Ruční záznam je v [TESTY.md](TESTY.md).
+
+Stejné scénáře jsou i jako automatické testy v `tests/`. Spouští se `make test`: ke každému testu se vypíše, co se zadává, a jestli prošel (✓) nebo ne (✗). Nový test je dvojice souborů v `tests/pripady` (vstup a očekávaný výstup), popis formátu je na začátku `tests/run.sh`.

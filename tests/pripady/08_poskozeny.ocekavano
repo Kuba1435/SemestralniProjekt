@@ -1,0 +1,13 @@
+Varovani: radek 1 je poskozeny, preskakuji.
+Soubor festival.txt je poskozeny, puvodni jsem ulozil jako festival.txt.bak. Zakladame novy festival.
+
+--- Zalozeni noveho festivalu ---
+Nazev festivalu: Pocet dni festivalu: Pocet scen: Nazev 1. sceny: Kapacita festivalu (pocet vstupenek): Festival byl zalozen.
+
+=== Novy ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: Mate neulozene zmeny. Ulozit? (a/n): Konec programu.

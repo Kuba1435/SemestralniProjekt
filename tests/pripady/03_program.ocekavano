@@ -1,0 +1,120 @@
+
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: 
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+0) Zpet
+Vyberte akci: Zadejte nazev interpreta: Zadejte den vystoupeni: Zadejte cas zacatku (HH:MM): Zadejte cas konce (HH:MM): Dostupne sceny:
+  1) Hlavni
+  2) Mala
+Vyberte cislo sceny: Vystoupeni uspesne pridano.
+
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+0) Zpet
+Vyberte akci: Zadejte nazev interpreta: Chyba: Interpret 'Nikdo' nebyl nalezen.
+
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+0) Zpet
+Vyberte akci: Zadejte nazev interpreta: Zadejte den vystoupeni: Zadejte cas zacatku (HH:MM): Zadejte cas konce (HH:MM): Dostupne sceny:
+  1) Hlavni
+  2) Mala
+Vyberte cislo sceny: Chyba: Scena je v tuto dobu obsazena.
+
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+0) Zpet
+Vyberte akci: Zadejte nazev interpreta: Zadejte den vystoupeni: Zadejte cas zacatku (HH:MM): Zadejte cas konce (HH:MM): Dostupne sceny:
+  1) Hlavni
+  2) Mala
+Vyberte cislo sceny: Chyba: Chybny den nebo cas (konec musi byt po zacatku).
+
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+0) Zpet
+Vyberte akci: Zadejte nazev interpreta: Zadejte den vystoupeni: Chyba: Zadejte cislo v rozsahu 1 az 2.
+Zadejte den vystoupeni: Zadejte cas zacatku (HH:MM): Zadejte cas konce (HH:MM): Chyba: Neplatny cas. Hodiny musi byt 0-24, minuty 0-59 (max 24:00).
+Zadejte cas konce (HH:MM): Chyba: Neplatny cas. Hodiny musi byt 0-24, minuty 0-59 (max 24:00).
+Zadejte cas konce (HH:MM): Chyba: Cas zadejte ve formatu HH:MM (napr. 14:30).
+Zadejte cas konce (HH:MM): Dostupne sceny:
+  1) Hlavni
+  2) Mala
+Vyberte cislo sceny: Vystoupeni uspesne pridano.
+
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+0) Zpet
+Vyberte akci: Zadejte nazev interpreta: Zadejte den vystoupeni: Zadejte cas zacatku (HH:MM): Zadejte cas konce (HH:MM): Dostupne sceny:
+  1) Hlavni
+  2) Mala
+Vyberte cislo sceny: Chyba: Interpret v tuto dobu uz vystupuje.
+
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+0) Zpet
+Vyberte akci: 
+  Den          Cas  Scena           Interpret
+----------------------------------------------------------
+Den 1  18:00-19:00  Mala            Prago Union
+Den 1  20:00-21:00  Hlavni          Kabat
+
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+0) Zpet
+Vyberte akci: Zadejte nazev hledaneho interpreta: 
+  Den          Cas  Scena           Interpret
+----------------------------------------------------------
+Den 1  20:00-21:00  Hlavni          Kabat
+
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+0) Zpet
+Vyberte akci: Zadejte nazev hledaneho interpreta: Interpret nebyl nalezen.
+
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+0) Zpet
+Vyberte akci: 
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: Mate neulozene zmeny. Ulozit? (a/n): Konec programu.
