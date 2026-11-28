@@ -65,6 +65,9 @@ Jakub Macura
 
 **4. týden**
 - Dopsal jsem hlavní menu v `menu.c` a prošli jsme testy ze zadání.
+- Uklidil jsem kód a dokumentaci: zjednodušil jsem načítání souboru v `storage.c`, opravil vlastníky v hlavičkách a ke klíčovým funkcím dopsal komentáře.
+- Testy ze zadání jsem převedl na automatické (`tests/`, spouští se `make test`, na Windows `test.bat`).
+- Přidal jsem dvě volitelné funkce: výpis programu jednoho dne a odstranění interpreta i s jeho vystoupeními.
 
 **Další úpravy**
 - Při kontrole programu proti zadání jsem zjistil, že poškozený `festival.txt` program přepíše bez varování a že přerušené ukládání může zničit data. Opravil jsem to: poškozený soubor se teď přesune do `.bak` a ukládá se přes `.tmp`.
