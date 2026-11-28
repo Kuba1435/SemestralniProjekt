@@ -1,0 +1,96 @@
+
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: 
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+0) Zpet
+Vyberte akci: Zadejte nazev: Zadejte zanr: Zadejte zemi puvodu: Interpret uspesne pridan.
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+0) Zpet
+Vyberte akci: Zadejte nazev: Zadejte zanr: Zadejte zemi puvodu: Chyba: Zaznam se stejnym nazvem uz existuje.
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+0) Zpet
+Vyberte akci: Zadejte nazev: Zadejte zanr: Zadejte zemi puvodu: Interpret uspesne pridan.
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+0) Zpet
+Vyberte akci: 
+  ID  Nazev                          Zanr            Zeme
+-----------------------------------------------------------------------
+   1  Kabat                          rock            CZ
+   2  Prago Union                    hiphop          CZ
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+0) Zpet
+Vyberte akci: Zadejte nazev hledaneho interpreta: 
+  ID  Nazev                          Zanr            Zeme
+-----------------------------------------------------------------------
+   1  Kabat                          rock            CZ
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+0) Zpet
+Vyberte akci: Zadejte nazev hledaneho interpreta: Interpret nebyl nalezen.
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+0) Zpet
+Vyberte akci: Zadejte zanr: 
+  ID  Nazev                          Zanr            Zeme
+-----------------------------------------------------------------------
+   1  Kabat                          rock            CZ
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+0) Zpet
+Vyberte akci: Zadejte zanr: Nic nenalezeno.
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+0) Zpet
+Vyberte akci: 
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: Mate neulozene zmeny. Ulozit? (a/n): Konec programu.
