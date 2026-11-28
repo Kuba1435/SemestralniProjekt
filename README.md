@@ -17,6 +17,22 @@ Bez `make`:
 gcc -std=c99 -Wall -Wextra -Iinclude -o festival src/*.c
 ```
 
+## Testy
+
+Automatické testy scénářů 1–16 ze zadání a dalších chybových případů:
+
+```
+make test
+```
+
+Bez `make` (program musí být přeložený):
+
+```
+sh tests/run.sh ./festival
+```
+
+U každého testu se vypíše, co testuje a co se zadává, a jestli prošel (✓) nebo ne (✗). Na konci je součet. Na Windows se testy spouští v Git Bash.
+
 ## Jak program používat
 
 - Při prvním spuštění se program zeptá na název festivalu, počet dní, scény a kapacitu.
