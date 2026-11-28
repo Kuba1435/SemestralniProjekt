@@ -8,3 +8,4 @@
 08_poskozeny|Poskozeny festival.txt se presune do .bak a zalozi se novy festival
 09_vadne_radky|Vadne radky v souboru se preskoci s varovanim, zbytek se nacte
 10_konec_vstupu|Konec vstupu (Ctrl+D) uprostred zadavani, program skonci bez padu
+11_program_den|Volitelna funkce: program jednoho dne (serazeny, den mimo rozsah, den bez vystoupeni)
