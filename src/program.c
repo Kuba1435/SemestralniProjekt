@@ -149,7 +149,8 @@ int program_vypis_interpreta(Festival *f, int id_interpreta)
     return pocet;
 }
 
-/* Vypise serazena vystoupeni jednoho dne. */
+/* Volitelna funkce ze zadani: filtrovani programu podle dne.
+ * Vypise jen vystoupeni zadaneho dne, serazena podle casu. Vraci jejich pocet. */
 int program_vypis_den(Festival *f, int den)
 {
     int pocet = 0;
@@ -248,6 +249,7 @@ void menu_program(Festival *f)
                 }
             }
         } else if (volba == 5) {
+            /* volitelna funkce: program jednoho dne */
             if (!nacti_cislo("Zadejte den: ", 1, f->pocet_dni, &den)) return;
             if (program_vypis_den(f, den) == 0) {
                 printf("V tento den neni zadne vystoupeni.\n");

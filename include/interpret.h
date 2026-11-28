@@ -21,6 +21,10 @@ int interpret_najdi_nazev(Festival *f, const char *nazev);
 int interpret_vypis_vse(Festival *f);
 int interpret_vypis_zanr(Festival *f, const char *zanr);
 
+/* Volitelna funkce: odstrani interpreta i s jeho vystoupenimi.
+ * Vraci CHYBA_NENALEZENO, kdyz interpret s timto id neexistuje. */
+Vysledek interpret_odstran(Festival *f, int id);
+
 /* Podmenu "Sprava interpretu" */
 void menu_interpreti(Festival *f);
 
