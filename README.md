@@ -39,6 +39,8 @@ Architektura a formát souboru: [docs/ARCHITEKTURA.md](docs/ARCHITEKTURA.md), z�
 | Filip Dvorský | B – Uživatelské rozhraní, D – Dokumentace |
 | Bojdan Bogdan | C – Ukládání dat |
 
+Tým pracoval ve třech. Čtvrtý přihlášený člen se do projektu nikdy nezapojil, jeho roli D (testování a dokumentace) jsme si rozdělili.
+
 ## Vývojový deník
 
 Jakub Macura
