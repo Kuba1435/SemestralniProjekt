@@ -1,5 +1,5 @@
 /*
- * festival.c - zakladni funkce nad strukturou Festival (HOTOVO)
+ * festival.c - zakladni funkce nad strukturou Festival
  * Vlastnik: Jakub
  */
 #include <stdlib.h>
