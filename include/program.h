@@ -23,6 +23,7 @@ void program_serad(Festival *f);
 /* Vypisy - vraci pocet vypsanych vystoupeni */
 int program_vypis(Festival *f);                             /* serazeny cely program */
 int program_vypis_interpreta(Festival *f, int id_interpreta);
+int program_vypis_den(Festival *f, int den);                /* volitelna funkce */
 
 /* Podmenu "Program festivalu" */
 void menu_program(Festival *f);

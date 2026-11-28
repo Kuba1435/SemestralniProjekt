@@ -149,6 +149,25 @@ int program_vypis_interpreta(Festival *f, int id_interpreta)
     return pocet;
 }
 
+/* Vypise serazena vystoupeni jednoho dne. */
+int program_vypis_den(Festival *f, int den)
+{
+    int pocet = 0;
+    program_serad(f);
+
+    for (int i = 0; i < f->pocet_vystoupeni; i++) {
+        if (f->vystoupeni[i].den == den) {
+            if (pocet == 0) {
+                printf("\n%5s  %11s  %-15s %s\n", "Den", "Cas", "Scena", "Interpret");
+                printf("----------------------------------------------------------\n");
+            }
+            vypis_vystoupeni(f, &f->vystoupeni[i]);
+            pocet++;
+        }
+    }
+    return pocet;
+}
+
 /* Podmenu Sprava programu. */
 void menu_program(Festival *f)
 {
@@ -162,9 +181,10 @@ void menu_program(Festival *f)
         printf("2) Pridat vystoupeni\n");
         printf("3) Vypsat program\n");
         printf("4) Vystoupeni konkretniho interpreta\n");
+        printf("5) Program jednoho dne\n");
         printf("0) Zpet\n");
 
-        if (!nacti_cislo("Vyberte akci: ", 0, 4, &volba)) return;
+        if (!nacti_cislo("Vyberte akci: ", 0, 5, &volba)) return;
 
         if (volba == 0) {
             return;
@@ -226,6 +246,11 @@ void menu_program(Festival *f)
                 if (program_vypis_interpreta(f, f->interpreti[idx_int].id) == 0) {
                     printf("Tento interpret zatim nema zadne planovane vystoupeni.\n");
                 }
+            }
+        } else if (volba == 5) {
+            if (!nacti_cislo("Zadejte den: ", 1, f->pocet_dni, &den)) return;
+            if (program_vypis_den(f, den) == 0) {
+                printf("V tento den neni zadne vystoupeni.\n");
             }
         }
     }
