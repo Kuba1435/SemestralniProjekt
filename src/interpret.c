@@ -8,7 +8,10 @@
 #include "interpret.h"
 #include "input.h"
 
-/* Prida interpreta. id = 0 pri zadani z menu, jinak id ze souboru. */
+/* Prida interpreta na konec dynamickeho pole f->interpreti.
+ * Kdyz je pole plne, realloc ho zvetsi na dvojnasobek (poprve na 10 mist).
+ * id = 0 -> prideli se dalsi volne cislo (zadani z menu),
+ * id > 0 -> pouzije se id ze souboru. Duplicitni nazev se odmitne. */
 Vysledek interpret_pridej(Festival *f, int id, const char *nazev,
                           const char *zanr, const char *zeme)
 {
@@ -115,6 +118,29 @@ int interpret_vypis_zanr(Festival *f, const char *zanr)
     return pocet;
 }
 
+/* Volitelna funkce ze zadani: odstraneni interpreta.
+ * Smaze i vsechna jeho vystoupeni, aby v programu nezustalo vystoupeni
+ * interpreta, ktery uz neexistuje. Poradi ostatnich zaznamu se nemeni. */
+Vysledek interpret_odstran(Festival *f, int id)
+{
+    int idx = interpret_najdi_id(f, id);
+    if (idx == -1) return CHYBA_NENALEZENO;
+
+    int j = 0;
+    for (int i = 0; i < f->pocet_vystoupeni; i++) {
+        if (f->vystoupeni[i].id_interpreta != id) {
+            f->vystoupeni[j++] = f->vystoupeni[i];
+        }
+    }
+    f->pocet_vystoupeni = j;
+
+    for (int i = idx; i < f->pocet_interpretu - 1; i++) {
+        f->interpreti[i] = f->interpreti[i + 1];
+    }
+    f->pocet_interpretu--;
+    return OK;
+}
+
 /* Podmenu Sprava interpretu. */
 void menu_interpreti(Festival *f)
 {
@@ -129,9 +155,10 @@ void menu_interpreti(Festival *f)
         printf("2) Vypsat vsechny\n");
         printf("3) Hledat podle nazvu\n");
         printf("4) Hledat podle zanru\n");
+        printf("5) Odstranit interpreta\n");
         printf("0) Zpet\n");
 
-        if (!nacti_cislo("Vyberte akci: ", 0, 4, &volba)) return;
+        if (!nacti_cislo("Vyberte akci: ", 0, 5, &volba)) return;
 
         if (volba == 0) {
             return;
@@ -165,6 +192,21 @@ void menu_interpreti(Festival *f)
             if (!nacti_text("Zadejte zanr: ", zanr, MAX_TEXT)) return;
             if (interpret_vypis_zanr(f, zanr) == 0) {
                 printf("Nic nenalezeno.\n");
+            }
+        } else if (volba == 5) {
+            /* volitelna funkce: odstraneni interpreta, pred smazanim se zepta */
+            int ano;
+            if (!nacti_text("Zadejte nazev interpreta: ", nazev, MAX_TEXT)) return;
+            int idx = interpret_najdi_nazev(f, nazev);
+            if (idx == -1) {
+                printf("Interpret nebyl nalezen.\n");
+                continue;
+            }
+            if (!nacti_ano_ne("Odstranit interpreta i s jeho vystoupenimi? (a/n): ", &ano)) return;
+            if (ano) {
+                interpret_odstran(f, f->interpreti[idx].id);
+                printf("Interpret byl odstranen.\n");
+                f->zmeneno = 1;
             }
         }
     }

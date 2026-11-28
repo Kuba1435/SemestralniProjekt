@@ -1,0 +1,110 @@
+
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: 
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+5) Odstranit interpreta
+0) Zpet
+Vyberte akci: Zadejte nazev interpreta: Interpret nebyl nalezen.
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+5) Odstranit interpreta
+0) Zpet
+Vyberte akci: Zadejte nazev interpreta: Odstranit interpreta i s jeho vystoupenimi? (a/n): Chyba: Odpovezte prosim 'a' (ano) nebo 'n' (ne).
+Odstranit interpreta i s jeho vystoupenimi? (a/n): 
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+5) Odstranit interpreta
+0) Zpet
+Vyberte akci: 
+  ID  Nazev                          Zanr            Zeme
+-----------------------------------------------------------------------
+   1  Kabat                          rock            CZ
+   2  Prago Union                    hiphop          CZ
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+5) Odstranit interpreta
+0) Zpet
+Vyberte akci: Zadejte nazev interpreta: Odstranit interpreta i s jeho vystoupenimi? (a/n): Interpret byl odstranen.
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+5) Odstranit interpreta
+0) Zpet
+Vyberte akci: 
+  ID  Nazev                          Zanr            Zeme
+-----------------------------------------------------------------------
+   2  Prago Union                    hiphop          CZ
+
+--- Sprava interpretu ---
+1) Pridat interpreta
+2) Vypsat vsechny
+3) Hledat podle nazvu
+4) Hledat podle zanru
+5) Odstranit interpreta
+0) Zpet
+Vyberte akci: 
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: 
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+5) Program jednoho dne
+0) Zpet
+Vyberte akci: 
+  Den          Cas  Scena           Interpret
+----------------------------------------------------------
+Den 1  18:00-19:00  Mala            Prago Union
+
+--- Sprava programu ---
+1) Pridat scenu
+2) Pridat vystoupeni
+3) Vypsat program
+4) Vystoupeni konkretniho interpreta
+5) Program jednoho dne
+0) Zpet
+Vyberte akci: 
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: Data ulozena.
+
+=== Test ===
+1) Interpreti
+2) Program
+3) Vstupenky
+4) Ulozit data
+0) Konec
+Vyberte akci: Konec programu.

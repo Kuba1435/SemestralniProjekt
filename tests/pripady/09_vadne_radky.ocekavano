@@ -19,6 +19,7 @@ Vyberte akci:
 2) Vypsat vsechny
 3) Hledat podle nazvu
 4) Hledat podle zanru
+5) Odstranit interpreta
 0) Zpet
 Vyberte akci: 
   ID  Nazev                          Zanr            Zeme
@@ -30,6 +31,7 @@ Vyberte akci:
 2) Vypsat vsechny
 3) Hledat podle nazvu
 4) Hledat podle zanru
+5) Odstranit interpreta
 0) Zpet
 Vyberte akci: 
 === Test ===

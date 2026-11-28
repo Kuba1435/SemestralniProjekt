@@ -11,6 +11,7 @@ Vyberte akci:
 2) Vypsat vsechny
 3) Hledat podle nazvu
 4) Hledat podle zanru
+5) Odstranit interpreta
 0) Zpet
 Vyberte akci: Zadejte nazev: Zadejte zanr: Zadejte zemi puvodu: Interpret uspesne pridan.
 
@@ -19,6 +20,7 @@ Vyberte akci: Zadejte nazev: Zadejte zanr: Zadejte zemi puvodu: Interpret uspesn
 2) Vypsat vsechny
 3) Hledat podle nazvu
 4) Hledat podle zanru
+5) Odstranit interpreta
 0) Zpet
 Vyberte akci: Zadejte nazev: Zadejte zanr: Zadejte zemi puvodu: Chyba: Zaznam se stejnym nazvem uz existuje.
 
@@ -27,6 +29,7 @@ Vyberte akci: Zadejte nazev: Zadejte zanr: Zadejte zemi puvodu: Chyba: Zaznam se
 2) Vypsat vsechny
 3) Hledat podle nazvu
 4) Hledat podle zanru
+5) Odstranit interpreta
 0) Zpet
 Vyberte akci: Zadejte nazev: Zadejte zanr: Zadejte zemi puvodu: Interpret uspesne pridan.
 
@@ -35,6 +38,7 @@ Vyberte akci: Zadejte nazev: Zadejte zanr: Zadejte zemi puvodu: Interpret uspesn
 2) Vypsat vsechny
 3) Hledat podle nazvu
 4) Hledat podle zanru
+5) Odstranit interpreta
 0) Zpet
 Vyberte akci: 
   ID  Nazev                          Zanr            Zeme
@@ -47,6 +51,7 @@ Vyberte akci:
 2) Vypsat vsechny
 3) Hledat podle nazvu
 4) Hledat podle zanru
+5) Odstranit interpreta
 0) Zpet
 Vyberte akci: Zadejte nazev hledaneho interpreta: 
   ID  Nazev                          Zanr            Zeme
@@ -58,6 +63,7 @@ Vyberte akci: Zadejte nazev hledaneho interpreta:
 2) Vypsat vsechny
 3) Hledat podle nazvu
 4) Hledat podle zanru
+5) Odstranit interpreta
 0) Zpet
 Vyberte akci: Zadejte nazev hledaneho interpreta: Interpret nebyl nalezen.
 
@@ -66,6 +72,7 @@ Vyberte akci: Zadejte nazev hledaneho interpreta: Interpret nebyl nalezen.
 2) Vypsat vsechny
 3) Hledat podle nazvu
 4) Hledat podle zanru
+5) Odstranit interpreta
 0) Zpet
 Vyberte akci: Zadejte zanr: 
   ID  Nazev                          Zanr            Zeme
@@ -77,6 +84,7 @@ Vyberte akci: Zadejte zanr:
 2) Vypsat vsechny
 3) Hledat podle nazvu
 4) Hledat podle zanru
+5) Odstranit interpreta
 0) Zpet
 Vyberte akci: Zadejte zanr: Nic nenalezeno.
 
@@ -85,6 +93,7 @@ Vyberte akci: Zadejte zanr: Nic nenalezeno.
 2) Vypsat vsechny
 3) Hledat podle nazvu
 4) Hledat podle zanru
+5) Odstranit interpreta
 0) Zpet
 Vyberte akci: 
 === Test ===

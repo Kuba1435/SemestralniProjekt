@@ -117,7 +117,10 @@ Vysledek storage_zalohuj(const char *soubor)
     return (rename(soubor, bak) == 0) ? OK : CHYBA_SOUBOR;
 }
 
-/* Nacte data ze souboru, poskozene radky preskoci s varovanim. */
+/* Nacte data ze souboru. Kazdy radek se rozdeli podle ';' a podle prvniho
+ * pole se pozna typ zaznamu (FESTIVAL, SCENA, INTERPRET, ...). Zaznamy se
+ * vkladaji pres *_pridej, takze se kontroluji stejne jako vstup z menu.
+ * Vadny radek se preskoci s varovanim, bez radku FESTIVAL vrati CHYBA_FORMAT. */
 Vysledek storage_nacti(Festival *f, const char *soubor)
 {
     FILE *fp = fopen(soubor, "r");

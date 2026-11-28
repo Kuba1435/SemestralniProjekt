@@ -35,7 +35,7 @@ U každého testu se vypíše, co testuje a co se zadává, a jestli prošel (�
 
 - Při prvním spuštění se program zeptá na název festivalu, počet dní, scény a kapacitu.
 - V hlavní nabídce i v podnabídkách se vybírá zadáním čísla a Enterem.
-- **Interpreti:** přidat interpreta (název, žánr, země), vypsat všechny, hledat podle názvu nebo žánru.
+- **Interpreti:** přidat interpreta (název, žánr, země), vypsat všechny, hledat podle názvu nebo žánru, odstranit interpreta (i s jeho vystoupeními).
 - **Program:** přidat scénu, přidat vystoupení (interpret, den, začátek a konec ve tvaru `HH:MM`, scéna), vypsat program seřazený podle dne a času, vypsat vystoupení jednoho interpreta, vypsat program jednoho dne.
 - **Vstupenky:** nastavit kapacitu, prodat vstupenky, zobrazit prodané a zbývající.
 - **Ulozit data:** uloží vše do `festival.txt`, při dalším spuštění se data načtou.
