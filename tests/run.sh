@@ -57,7 +57,7 @@ for vstup in "$PRIPADY"/*.vstup; do
         echo "  ✓ proslo"
         prosly=$((prosly + 1))
     else
-        echo "  ✗ neproslo, lisi se: $chyba"
+        echo "  ✗ neproslo, lisi se: ${chyba# }"
         diff --strip-trailing-cr "$PRIPADY/$nazev.ocekavano" "$adresar/vystup.txt" | head -10 | sed 's/^/      /'
         selhaly=$((selhaly + 1))
     fi

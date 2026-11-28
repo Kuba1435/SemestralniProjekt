@@ -4,7 +4,7 @@
 04_vstupenky|Scenare 9-12: prodej, prekroceni kapacity, zaporny pocet, text misto cisla
 05_ulozeni|Scenar 13: ulozeni dat do festival.txt
 06_nacteni|Scenar 14 a 15: nacteni ulozenych dat a serazeny vypis programu
-07_ukonceni|Scenar 16: konec s neulozenymi zmenami, dotaz na ulozeni
+07_ukonceni|Scenar 16: konec s neulozenymi zmenami, odpoved n, festival.txt zustane beze zmeny
 08_poskozeny|Poskozeny festival.txt se presune do .bak a zalozi se novy festival
 09_vadne_radky|Vadne radky v souboru se preskoci s varovanim, zbytek se nacte
 10_konec_vstupu|Konec vstupu (Ctrl+D) uprostred zadavani, program skonci bez padu
