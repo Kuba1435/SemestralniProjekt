@@ -29,13 +29,18 @@ Vysledek scena_pridej(Festival *f, const char *nazev)
     return OK;
 }
 
-/* Prekryvaji se dva casove useky? Navazujici se neprekryvaji. */
+/* Prekryvaji se dva casove useky? Casy jsou v minutach od pulnoci.
+ * Useky se prekryvaji, kdyz kazdy zacne driv, nez ten druhy skonci.
+ * Navazujici vystoupeni (18:00-19:00 a 19:00-20:00) se neprekryvaji. */
 static int prekryv(int zac1, int kon1, int zac2, int kon2)
 {
     return zac1 < kon2 && zac2 < kon1;
 }
 
-/* Prida vystoupeni po kontrole interpreta, dne, casu a kolizi. */
+/* Prida vystoupeni. Nejdriv zkontroluje, ze interpret i scena existuji, den je
+ * v rozsahu festivalu a konec je po zacatku. Pak projde vystoupeni stejneho
+ * dne: prekryv na stejne scene -> CHYBA_KOLIZE, stejny interpret jinde
+ * ve stejnou dobu -> CHYBA_INTERPRET_HRAJE. */
 Vysledek vystoupeni_pridej(Festival *f, int id, int id_interpreta, int den,
                            int zacatek, int konec, int scena)
 {

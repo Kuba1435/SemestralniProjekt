@@ -8,7 +8,10 @@
 #include "interpret.h"
 #include "input.h"
 
-/* Prida interpreta. id = 0 pri zadani z menu, jinak id ze souboru. */
+/* Prida interpreta na konec dynamickeho pole f->interpreti.
+ * Kdyz je pole plne, realloc ho zvetsi na dvojnasobek (poprve na 10 mist).
+ * id = 0 -> prideli se dalsi volne cislo (zadani z menu),
+ * id > 0 -> pouzije se id ze souboru. Duplicitni nazev se odmitne. */
 Vysledek interpret_pridej(Festival *f, int id, const char *nazev,
                           const char *zanr, const char *zeme)
 {

@@ -80,7 +80,9 @@ int nacti_text(const char *vyzva, char *text, int velikost)
     }
 }
 
-/* Nacte cele cislo v rozsahu min az max, pri chybe se zepta znovu. */
+/* Nacte cele cislo v rozsahu min az max. Text se prevadi pres strtol a kontroluje
+ * se, ze za cislem nic nezbylo, takze "abc" i "12abc" se odmitnou.
+ * Pri chybe vypise duvod a zepta se znovu. */
 int nacti_cislo(const char *vyzva, int min, int max, int *cislo)
 {
     char buf[MAX_RADEK];
