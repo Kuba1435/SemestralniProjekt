@@ -40,8 +40,7 @@ Vysledek vystoupeni_pridej(Festival *f, int id, int id_interpreta, int den,
     if (interpret_najdi_id(f, id_interpreta) == -1) return CHYBA_NENALEZENO;
     if (scena < 0 || scena >= f->pocet_scen) return CHYBA_VSTUP;
 
-    /* Pokud mate ve strukture pocet_dni, overi se, jinak hlida aspon kladny den */
-    if (den < 1 || (f->pocet_dni > 0 && den > f->pocet_dni)) return CHYBA_CAS;
+    if (den < 1 || den > f->pocet_dni) return CHYBA_CAS;
     if (zacatek < 0 || konec > 1440 || zacatek >= konec) return CHYBA_CAS;
 
     for (int i = 0; i < f->pocet_vystoupeni; i++) {
@@ -190,8 +189,7 @@ void menu_program(Festival *f)
             }
             int id_interpreta = f->interpreti[idx_int].id;
 
-            int max_den = (f->pocet_dni > 0) ? f->pocet_dni : 365;
-            if (!nacti_cislo("Zadejte den vystoupeni: ", 1, max_den, &den)) return;
+            if (!nacti_cislo("Zadejte den vystoupeni: ", 1, f->pocet_dni, &den)) return;
             if (!nacti_cas("Zadejte cas zacatku (HH:MM): ", &zacatek)) return;
             if (!nacti_cas("Zadejte cas konce (HH:MM): ", &konec)) return;
 

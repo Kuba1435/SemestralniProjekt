@@ -8,7 +8,7 @@
 
 Vysledek vstupenky_nastav_kapacitu(Festival *f, int kapacita)
 {
-    if (f == NULL || kapacita < 0) {
+    if (kapacita < 0) {
         return CHYBA_VSTUP;
     }
     if (kapacita < f->prodano) {
@@ -21,7 +21,7 @@ Vysledek vstupenky_nastav_kapacitu(Festival *f, int kapacita)
 
 Vysledek vstupenky_prodej(Festival *f, int pocet)
 {
-    if (f == NULL || pocet <= 0) {
+    if (pocet <= 0) {
         return CHYBA_VSTUP;
     }
     if (pocet > vstupenky_zbyva(f)) {
@@ -34,17 +34,11 @@ Vysledek vstupenky_prodej(Festival *f, int pocet)
 
 int vstupenky_zbyva(Festival *f)
 {
-    if (f == NULL) {
-        return 0;
-    }
     return f->kapacita - f->prodano;
 }
 
 void vstupenky_vypis_stav(Festival *f)
 {
-    if (f == NULL) {
-        return;
-    }
     printf("\n--- Stav obsazenosti ---\n");
     printf("Kapacita festivalu: %d\n", f->kapacita);
     printf("Prodano vstupenek:  %d\n", f->prodano);
@@ -79,7 +73,7 @@ void menu_vstupenky(Festival *f)
                 printf("Chyba: %s\n", vysledek_text(v));
             }
         } else if (volba == 2) {
-            /* Pustime i zaporne cislo, aby se otestovala vnitrni kontrola ve vstupenky_prodej */
+            /* zaporne cislo odmitne vstupenky_prodej */
             if (!nacti_cislo("Zadejte pocet prodanych vstupenek: ", -1000000, 1000000, &hodnota)) return;
             v = vstupenky_prodej(f, hodnota);
             if (v == OK) {
