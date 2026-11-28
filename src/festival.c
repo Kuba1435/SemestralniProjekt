@@ -6,6 +6,7 @@
 #include <string.h>
 #include "festival.h"
 
+/* Pripravi prazdny festival, id se cisluji od 1. */
 void festival_init(Festival *f)
 {
     memset(f, 0, sizeof(Festival));     /* vsechno na 0 / NULL */
@@ -13,6 +14,7 @@ void festival_init(Festival *f)
     f->dalsi_id_vystoupeni = 1;
 }
 
+/* Uvolni pamet interpretu a vystoupeni a vse vynuluje. */
 void festival_uvolni(Festival *f)
 {
     free(f->interpreti);
@@ -20,6 +22,7 @@ void festival_uvolni(Festival *f)
     festival_init(f);
 }
 
+/* Prevede navratovy kod na text, ktery se ukaze uzivateli. */
 const char *vysledek_text(Vysledek v)
 {
     switch (v) {

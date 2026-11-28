@@ -8,6 +8,7 @@
 #include "menu.h"
 #include "storage.h"
 
+/* Nacte data (nebo zalozi novy festival), spusti menu a pri konci nabidne ulozeni. */
 int main(void)
 {
     Festival f;

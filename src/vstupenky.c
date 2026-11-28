@@ -6,6 +6,7 @@
 #include "vstupenky.h"
 #include "input.h"
 
+/* Nastavi kapacitu, nesmi byt mensi nez uz prodane vstupenky. */
 Vysledek vstupenky_nastav_kapacitu(Festival *f, int kapacita)
 {
     if (kapacita < 0) {
@@ -19,6 +20,7 @@ Vysledek vstupenky_nastav_kapacitu(Festival *f, int kapacita)
     return OK;
 }
 
+/* Proda vstupenky, pokud je dost volnych mist. */
 Vysledek vstupenky_prodej(Festival *f, int pocet)
 {
     if (pocet <= 0) {
@@ -32,11 +34,13 @@ Vysledek vstupenky_prodej(Festival *f, int pocet)
     return OK;
 }
 
+/* Kolik vstupenek jeste zbyva. */
 int vstupenky_zbyva(Festival *f)
 {
     return f->kapacita - f->prodano;
 }
 
+/* Vypise kapacitu, prodane a zbyvajici vstupenky. */
 void vstupenky_vypis_stav(Festival *f)
 {
     printf("\n--- Stav obsazenosti ---\n");
@@ -46,6 +50,7 @@ void vstupenky_vypis_stav(Festival *f)
     printf("------------------------\n");
 }
 
+/* Podmenu Vstupenky. */
 void menu_vstupenky(Festival *f)
 {
     int volba;

@@ -105,6 +105,7 @@ Vysledek storage_uloz(Festival *f, const char *soubor)
     return OK;
 }
 
+/* Prejmenuje poskozeny soubor na .bak, aby se neprepsal. */
 Vysledek storage_zalohuj(const char *soubor)
 {
     char bak[256];
@@ -116,6 +117,7 @@ Vysledek storage_zalohuj(const char *soubor)
     return (rename(soubor, bak) == 0) ? OK : CHYBA_SOUBOR;
 }
 
+/* Nacte data ze souboru, poskozene radky preskoci s varovanim. */
 Vysledek storage_nacti(Festival *f, const char *soubor)
 {
     FILE *fp = fopen(soubor, "r");

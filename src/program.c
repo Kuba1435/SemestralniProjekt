@@ -9,6 +9,7 @@
 #include "interpret.h"
 #include "input.h"
 
+/* Prida scenu, nazev se nesmi opakovat. */
 Vysledek scena_pridej(Festival *f, const char *nazev)
 {
     if (!text_je_platny(nazev) || strlen(nazev) >= MAX_TEXT) {
@@ -28,12 +29,13 @@ Vysledek scena_pridej(Festival *f, const char *nazev)
     return OK;
 }
 
-/* Pomocna: prekryvaji se dva casove useky? (navazujici = neprekryvaji) */
+/* Prekryvaji se dva casove useky? Navazujici se neprekryvaji. */
 static int prekryv(int zac1, int kon1, int zac2, int kon2)
 {
     return zac1 < kon2 && zac2 < kon1;
 }
 
+/* Prida vystoupeni po kontrole interpreta, dne, casu a kolizi. */
 Vysledek vystoupeni_pridej(Festival *f, int id, int id_interpreta, int den,
                            int zacatek, int konec, int scena)
 {
@@ -85,7 +87,7 @@ Vysledek vystoupeni_pridej(Festival *f, int id, int id_interpreta, int den,
     return OK;
 }
 
-/* Pomocna pro qsort: nejdriv den, pak zacatek */
+/* Porovnani pro qsort: nejdriv den, pak zacatek. */
 static int porovnej_vystoupeni(const void *a, const void *b)
 {
     const Vystoupeni *x = (const Vystoupeni *)a;
@@ -94,12 +96,13 @@ static int porovnej_vystoupeni(const void *a, const void *b)
     return x->zacatek - y->zacatek;
 }
 
+/* Seradi vystoupeni podle dne a zacatku. */
 void program_serad(Festival *f)
 {
     qsort(f->vystoupeni, f->pocet_vystoupeni, sizeof(Vystoupeni), porovnej_vystoupeni);
 }
 
-/* Pomocna: vypise jeden radek "Den 1  20:00-21:30  Hlavni   Kabat" */
+/* Jeden radek programu, napr. "Den 1  20:00-21:30  Hlavni  Kabat". */
 static void vypis_vystoupeni(Festival *f, Vystoupeni *v)
 {
     int idx_int = interpret_najdi_id(f, v->id_interpreta);
@@ -112,6 +115,7 @@ static void vypis_vystoupeni(Festival *f, Vystoupeni *v)
     printf("  %-15s %s\n", f->sceny[v->scena], nazev_interpreta);
 }
 
+/* Vypise cely program serazeny podle casu. */
 int program_vypis(Festival *f)
 {
     if (f->pocet_vystoupeni == 0) return 0;
@@ -126,6 +130,7 @@ int program_vypis(Festival *f)
     return f->pocet_vystoupeni;
 }
 
+/* Vypise vystoupeni jednoho interpreta. */
 int program_vypis_interpreta(Festival *f, int id_interpreta)
 {
     int pocet = 0;
@@ -144,6 +149,7 @@ int program_vypis_interpreta(Festival *f, int id_interpreta)
     return pocet;
 }
 
+/* Podmenu Sprava programu. */
 void menu_program(Festival *f)
 {
     int volba, den, zacatek, konec, volba_sceny;

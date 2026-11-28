@@ -8,6 +8,7 @@
 #include "interpret.h"
 #include "input.h"
 
+/* Prida interpreta. id = 0 pri zadani z menu, jinak id ze souboru. */
 Vysledek interpret_pridej(Festival *f, int id, const char *nazev,
                           const char *zanr, const char *zeme)
 {
@@ -54,6 +55,7 @@ Vysledek interpret_pridej(Festival *f, int id, const char *nazev,
     return OK;
 }
 
+/* Vrati index interpreta podle id, nebo -1. */
 int interpret_najdi_id(Festival *f, int id)
 {
     for (int i = 0; i < f->pocet_interpretu; i++) {
@@ -64,6 +66,7 @@ int interpret_najdi_id(Festival *f, int id)
     return -1;
 }
 
+/* Vrati index interpreta podle nazvu, nebo -1. */
 int interpret_najdi_nazev(Festival *f, const char *nazev)
 {
     for (int i = 0; i < f->pocet_interpretu; i++) {
@@ -74,11 +77,13 @@ int interpret_najdi_nazev(Festival *f, const char *nazev)
     return -1;
 }
 
+/* Jeden radek tabulky interpretu. */
 static void vypis_interpreta(Interpret *i)
 {
     printf("%4d  %-30s %-15s %s\n", i->id, i->nazev, i->zanr, i->zeme);
 }
 
+/* Vypise vsechny interprety, vrati jejich pocet. */
 int interpret_vypis_vse(Festival *f)
 {
     if (f->pocet_interpretu == 0) {
@@ -93,6 +98,7 @@ int interpret_vypis_vse(Festival *f)
     return f->pocet_interpretu;
 }
 
+/* Vypise interprety daneho zanru, vrati kolik jich nasel. */
 int interpret_vypis_zanr(Festival *f, const char *zanr)
 {
     int pocet = 0;
@@ -109,6 +115,7 @@ int interpret_vypis_zanr(Festival *f, const char *zanr)
     return pocet;
 }
 
+/* Podmenu Sprava interpretu. */
 void menu_interpreti(Festival *f)
 {
     int volba;
