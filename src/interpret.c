@@ -1,7 +1,6 @@
 /*
  * interpret.c - sprava interpretu
- * Vlastnik: Filip (HOTOVO)
- * Vzor menu a realloc viz docs/ARCHITEKTURA.md, kapitola Kucharka.
+ * Vlastnik: Filip
  */
 #include <stdio.h>
 #include <stdlib.h>

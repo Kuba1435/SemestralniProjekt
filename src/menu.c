@@ -1,6 +1,6 @@
 /*
  * menu.c - hlavni nabidka a zalozeni festivalu
- * Vlastnik: Filip
+ * Vlastnik: Jakub
  */
 #include <stdio.h>
 #include "menu.h"

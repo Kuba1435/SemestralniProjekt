@@ -1,6 +1,6 @@
 /*
  * input.c - nacitani vstupu od uzivatele
- * Vlastnik: Filip (HOTOVO)
+ * Vlastnik: Filip
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -20,41 +20,29 @@ static int nacti_radek(const char *vyzva, char *buf, int velikost)
     }
 
     if (fgets(buf, velikost, stdin) == NULL) {
-        return 0; /* Konec vstupu (EOF) */
+        return 0;
     }
 
     size_t len = strlen(buf);
 
-    /* Kontrola, zda radek nebyl moc dlouhy (chybi \n a neni to konec souboru) */
+    /* prilis dlouhy radek - zbytek zahodit a dotaz zopakovat */
     if (len == (size_t)(velikost - 1) && buf[len - 1] != '\n') {
         int ch;
-        while ((ch = getchar()) != '\n' && ch != EOF); /* zahozeni zbytku radku */
-        buf[0] = '\0'; /* vracime prazdny retezec, at se dotaz zopakuje */
+        while ((ch = getchar()) != '\n' && ch != EOF);
+        buf[0] = '\0';
         return 1;
     }
 
-    /* Odstraneni '\n' na konci */
-    if (len > 0 && buf[len - 1] == '\n') {
-        buf[len - 1] = '\0';
-        len--;
-    }
-
-    /* Orezani mezer na zacatku a na konci */
+    /* orezani mezer a '\n' na zacatku i na konci */
     char *start = buf;
     while (isspace((unsigned char)*start)) {
         start++;
     }
-    
-    char *end = buf + strlen(buf) - 1;
-    while (end >= start && isspace((unsigned char)*end)) {
-        *end = '\0';
-        end--;
+    len = strlen(start);
+    while (len > 0 && isspace((unsigned char)start[len - 1])) {
+        start[--len] = '\0';
     }
-
-    /* Presunuti orezaneho textu na zacatek bufferu */
-    if (start != buf) {
-        memmove(buf, start, strlen(start) + 1);
-    }
+    memmove(buf, start, len + 1);
 
     return 1;
 }
@@ -75,7 +63,7 @@ int nacti_text(const char *vyzva, char *text, int velikost)
     char buf[MAX_RADEK];
     while (1) {
         if (!nacti_radek(vyzva, buf, sizeof(buf))) return 0;
-        
+
         if (!text_je_platny(buf)) {
             printf("Chyba: Text nesmi byt prazdny a nesmi obsahovat znak ';'.\n");
             continue;
@@ -84,7 +72,7 @@ int nacti_text(const char *vyzva, char *text, int velikost)
             printf("Chyba: Text je prilis dlouhy.\n");
             continue;
         }
-        
+
         strcpy(text, buf);
         return 1;
     }
@@ -106,7 +94,7 @@ int nacti_cislo(const char *vyzva, int min, int max, int *cislo)
 
         hodnota = strtol(buf, &konec, 10);
 
-        /* Konec nesmi ukazovat na zacatek (nic nenacteno) a nesmi obsahovat smeti po cisle */
+        /* nic nenacteno nebo text za cislem */
         if (konec == buf || *konec != '\0') {
             printf("Chyba: Neplatny ciselny udaj.\n");
             continue;
@@ -133,7 +121,7 @@ int nacti_cas(const char *vyzva, int *minuty)
 
         if (buf[0] == '\0') continue;
 
-        /* %c na konci odhali, kdyby uzivatel zadal treba 12:30abc */
+        /* %c odhali text za casem, napr. 12:30abc */
         if (sscanf(buf, "%d:%d%c", &h, &m, &navic) != 2) {
             printf("Chyba: Cas zadejte ve formatu HH:MM (napr. 14:30).\n");
             continue;
@@ -163,7 +151,7 @@ int nacti_ano_ne(const char *vyzva, int *odpoved)
             *odpoved = 0;
             return 1;
         }
-        
+
         printf("Chyba: Odpovezte prosim 'a' (ano) nebo 'n' (ne).\n");
     }
 }
@@ -171,7 +159,7 @@ int nacti_ano_ne(const char *vyzva, int *odpoved)
 int stejny_text(const char *a, const char *b)
 {
     if (a == NULL || b == NULL) return 0;
-    
+
     while (*a && *b) {
         if (tolower((unsigned char)*a) != tolower((unsigned char)*b)) {
             return 0;

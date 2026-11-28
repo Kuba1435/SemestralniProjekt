@@ -1,6 +1,6 @@
 /*
  * program.c - sceny a vystoupeni
- * Vlastnik: Filip (HOTOVO)
+ * Vlastnik: Filip
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -22,7 +22,7 @@ Vysledek scena_pridej(Festival *f, const char *nazev)
             return CHYBA_DUPLICITA;
         }
     }
-    
+
     strcpy(f->sceny[f->pocet_scen], nazev);
     f->pocet_scen++;
     return OK;
@@ -39,7 +39,7 @@ Vysledek vystoupeni_pridej(Festival *f, int id, int id_interpreta, int den,
 {
     if (interpret_najdi_id(f, id_interpreta) == -1) return CHYBA_NENALEZENO;
     if (scena < 0 || scena >= f->pocet_scen) return CHYBA_VSTUP;
-    
+
     /* Pokud mate ve strukture pocet_dni, overi se, jinak hlida aspon kladny den */
     if (den < 1 || (f->pocet_dni > 0 && den > f->pocet_dni)) return CHYBA_CAS;
     if (zacatek < 0 || konec > 1440 || zacatek >= konec) return CHYBA_CAS;
@@ -62,7 +62,7 @@ Vysledek vystoupeni_pridej(Festival *f, int id, int id_interpreta, int den,
         int nova_kapacita = (f->alokovano_vystoupeni == 0) ? 10 : f->alokovano_vystoupeni * 2;
         Vystoupeni *nove_pole = (Vystoupeni *)realloc(f->vystoupeni, nova_kapacita * sizeof(Vystoupeni));
         if (nove_pole == NULL) return CHYBA_PAMET;
-        
+
         f->vystoupeni = nove_pole;
         f->alokovano_vystoupeni = nova_kapacita;
     }
@@ -105,7 +105,7 @@ static void vypis_vystoupeni(Festival *f, Vystoupeni *v)
 {
     int idx_int = interpret_najdi_id(f, v->id_interpreta);
     const char *nazev_interpreta = (idx_int != -1) ? f->interpreti[idx_int].nazev : "Neznamy";
-    
+
     printf("Den %d  ", v->den);
     vypis_cas(v->zacatek);
     printf("-");
@@ -116,9 +116,9 @@ static void vypis_vystoupeni(Festival *f, Vystoupeni *v)
 int program_vypis(Festival *f)
 {
     if (f->pocet_vystoupeni == 0) return 0;
-    
+
     program_serad(f);
-    
+
     printf("\n%5s  %11s  %-15s %s\n", "Den", "Cas", "Scena", "Interpret");
     printf("----------------------------------------------------------\n");
     for (int i = 0; i < f->pocet_vystoupeni; i++) {
@@ -131,7 +131,7 @@ int program_vypis_interpreta(Festival *f, int id_interpreta)
 {
     int pocet = 0;
     program_serad(f);
-    
+
     for (int i = 0; i < f->pocet_vystoupeni; i++) {
         if (f->vystoupeni[i].id_interpreta == id_interpreta) {
             if (pocet == 0) {

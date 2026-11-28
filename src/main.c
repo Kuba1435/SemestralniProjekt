@@ -1,5 +1,5 @@
 /*
- * main.c - spusteni a ukonceni programu (HOTOVO)
+ * main.c - spusteni a ukonceni programu
  * Vlastnik: Jakub
  */
 #include <stdio.h>
