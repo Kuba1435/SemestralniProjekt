@@ -80,3 +80,10 @@ Filip Dvorský
 - Napsal jsem čtení vstupu od uživatele (`input.c`): načítání textu, čísel, času a odpovědi ano/ne s kontrolou špatných údajů.
 - Napsal jsem správu interpretů (`interpret.c`) a scén a vystoupení (`program.c`) včetně kontroly kolizí a řazení programu.
 - Napsal jsem práci se vstupenkami (`vstupenky.c`).
+
+Bojdan Bogdan
+
+**3. týden**
+- Napsal jsem ukládání a načítání dat do souboru `festival.txt` (`storage.c`): zápis záznamů `FESTIVAL`, `VSTUPENKY`, `SCENA`, `INTERPRET` a `VYSTOUPENI` (`storage_uloz`) včetně resetování příznaku změn (`f->zmeneno = 0`).
+- V `storage_nacti` jsem implementoval čtení souboru po řádcích, dělení podle `;` (`rozdel_radek`), parsování čísel (`parsuj_int`), ověření a vkládání záznamů přes `scena_pridej`, `interpret_pridej` a `vystoupeni_pridej`, přeskakování poškozených či příliš dlouhých řádků s varováním a kontrolu povinného řádku `FESTIVAL`.
+- Upravil jsem modul vstupenek (`vstupenky.c`): doplnil jsem kontrolu `NULL` ukazatele `Festival *f` u funkcí pro správu kapacity, prodeje a výpisu stavu a upravil hlavičku a formátování souboru (kontroly `NULL` byly později při úklidu kódu odstraněny).
