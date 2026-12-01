@@ -51,7 +51,7 @@ Architektura a formát souboru: [docs/ARCHITEKTURA.md](docs/ARCHITEKTURA.md), z�
 |---|---|
 | Jakub Macura | A – Datové struktury, D – Testování |
 | Filip Dvorský | B – Uživatelské rozhraní, D – Dokumentace |
-| Bojdan Bogdan | C – Ukládání dat |
+| Bojda Bogdan | C – Ukládání dat |
 
 Tým pracoval ve třech. Čtvrtý přihlášený člen se do projektu nikdy nezapojil, jeho roli D (testování a dokumentace) jsme si rozdělili.
 

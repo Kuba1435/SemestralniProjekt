@@ -1,6 +1,6 @@
 /*
  * vstupenky.c - kapacita a prodej vstupenek
- * Vlastnik: Filip, upravy Bojdan
+ * Vlastnik: Filip, upravy Bojda Bogdan
  */
 #include <stdio.h>
 #include "vstupenky.h"

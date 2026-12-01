@@ -1,6 +1,6 @@
 /*
  * storage.c - ukladani a nacitani dat
- * Vlastnik: Bojdan
+ * Vlastnik: Bojda Bogdan
  * Format souboru viz docs/ARCHITEKTURA.md.
  */
 #include <stdio.h>
