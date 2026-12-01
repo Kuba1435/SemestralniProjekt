@@ -81,7 +81,7 @@ Filip Dvorský
 - Napsal jsem správu interpretů (`interpret.c`) a scén a vystoupení (`program.c`) včetně kontroly kolizí a řazení programu.
 - Napsal jsem práci se vstupenkami (`vstupenky.c`).
 
-Bojdan Bogdan
+Bojda Bogdan
 
 **3. týden**
 - Napsal jsem ukládání a načítání dat do souboru `festival.txt` (`storage.c`): zápis záznamů `FESTIVAL`, `VSTUPENKY`, `SCENA`, `INTERPRET` a `VYSTOUPENI` (`storage_uloz`) včetně resetování příznaku změn (`f->zmeneno = 0`).
